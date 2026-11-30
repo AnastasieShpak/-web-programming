@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My application</title>
+	<style>
+		body { font-family: system-ui, Arial, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; color: #1d1d1f; }
+		.block h3 { font-size: 1rem; margin: 18px 0 6px; }
+		pre { background: #202124; color: #e8eaed; padding: 12px 16px; border-radius: 8px; margin: 0;
+		      font: 13px/1.5 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; }
+	</style>
+</head>
+<body>
+	<h1>My application</h1>
+	<h2>More details in the console</h2>
+	<p>Лабораторна робота №3. Виконала: Шпак А. І., група ІСТ-31. Вивід консолі (F12 → Console) продубльовано нижче.</p>
+	<div id="output"></div>
+
+	<script>
+		// Дублювання виводу консолі на сторінку (теж IIFE, нічого не додає в глобальну область)
+		(function () {
+			var out = document.getElementById("output"), current = null;
+			var log = console.log.bind(console), group = console.group.bind(console);
+			console.group = function (title) {
+				group(title);
+				var div = document.createElement("div"); div.className = "block";
+				var h = document.createElement("h3"); h.textContent = title;
+				current = document.createElement("pre");
+				div.append(h, current); out.appendChild(div);
+			};
+			console.log = function () {
+				var args = Array.prototype.slice.call(arguments);
+				log.apply(console, args);
+				if (current) current.textContent += (current.textContent ? "\n" : "") + args.join(" ");
+			};
+		})();
+	</script>
+	<script src="SpeakHello.js"></script>
+	<script src="SpeakGoodBye.js"></script>
+	<script src="script.js"></script>
+</body>
+</html>
