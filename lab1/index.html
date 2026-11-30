@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лабораторна робота №1 — triangle()</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.55; color: #1d1d1f; }
+  h1 { font-size: 1.5rem; margin-bottom: .2rem; }
+  .sub { color: #666; margin-top: 0; }
+  code, pre { font-family: Consolas, "Courier New", monospace; }
+  pre { background: #202124; color: #e8eaed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+  th { background: #f3f3f3; }
+  .hint { background: #fff7e0; border-left: 4px solid #f0b400; padding: 10px 14px; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <h1>Лабораторна робота №1</h1>
+  <p class="sub">Застосування JavaScript для розв'язання прикладних задач за допомогою консолі браузера<br>
+  Виконала: Шпак А. І., група ІСТ-31</p>
+
+  <p class="hint">Відкрийте консоль браузера (<b>F12</b> → вкладка <b>Console</b>) і викличте функцію <code>triangle</code>.</p>
+
+  <h2>Виклик</h2>
+  <pre>triangle(значення1, "тип1", значення2, "тип2");</pre>
+
+  <table>
+    <tr><th>Тип</th><th>Що позначає</th></tr>
+    <tr><td><code>leg</code></td><td>катет</td></tr>
+    <tr><td><code>hypotenuse</code></td><td>гіпотенуза</td></tr>
+    <tr><td><code>adjacent angle</code></td><td>прилеглий до катета кут</td></tr>
+    <tr><td><code>opposite angle</code></td><td>протилежний до катета кут</td></tr>
+    <tr><td><code>angle</code></td><td>один з гострих кутів (коли задана гіпотенуза)</td></tr>
+  </table>
+
+  <h2>Приклади</h2>
+  <pre>triangle(7, "leg", 18, "hypotenuse");
+triangle(60, "opposite angle", 5, "leg");
+triangle(8, "hypotenuse", 30, "angle");</pre>
+
+  <script src="triangle.js"></script>
+</body>
+</html>
