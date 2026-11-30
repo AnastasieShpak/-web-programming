@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лабораторна робота №2 — ООП у JavaScript</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.55; color: #1d1d1f; }
+  h1 { font-size: 1.5rem; margin-bottom: .2rem; }
+  .sub { color: #666; margin-top: 0; }
+  .hint { background: #fff7e0; border-left: 4px solid #f0b400; padding: 10px 14px; border-radius: 4px; }
+  .block { margin: 18px 0; }
+  .block h2 { font-size: 1rem; margin: 0 0 6px; }
+  pre { background: #202124; color: #e8eaed; padding: 12px 16px; border-radius: 8px; overflow-x: auto; margin: 0;
+        font: 13px/1.5 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+  <h1>Лабораторна робота №2</h1>
+  <p class="sub">Об’єктно-орієнтоване програмування у JavaScript<br>
+  Виконала: Шпак А. І., група ІСТ-31</p>
+  <p class="hint">Весь вивід сценарію <code>script.js</code> дублюється нижче. Його також можна переглянути в консолі браузера (<b>F12</b> → <b>Console</b>).</p>
+  <div id="output"></div>
+
+  <script>
+    // Дублювання виводу консолі на сторінку
+    (function () {
+      const out = document.getElementById("output");
+      let current = null;
+      const fmt = v => {
+        if (typeof v !== "object" || v === null) return String(v);
+        const short = JSON.stringify(v);
+        return short.length <= 60 ? short : JSON.stringify(v, null, 2);
+      };
+      const log = console.log.bind(console), group = console.group.bind(console);
+      console.group = function (title) {
+        group(title);
+        const div = document.createElement("div"); div.className = "block";
+        const h = document.createElement("h2"); h.textContent = title;
+        current = document.createElement("pre");
+        div.append(h, current); out.appendChild(div);
+      };
+      console.log = function (...args) {
+        log(...args);
+        if (!current) { console.group("Вивід"); }
+        current.textContent += (current.textContent ? "\n" : "") + args.map(fmt).join(" ");
+      };
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
