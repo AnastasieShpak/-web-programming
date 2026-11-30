@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лабораторна робота №4 — бібліотека SortLib</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.5; color: #1d1d1f; }
+  h1 { font-size: 1.5rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.1rem; margin-top: 28px; }
+  .sub { color: #666; margin-top: 0; }
+  .hint { background: #fff7e0; border-left: 4px solid #f0b400; padding: 10px 14px; border-radius: 4px; }
+  .arr { background: #202124; color: #e8eaed; padding: 10px 14px; border-radius: 8px; font: 12px/1.5 Consolas, "DejaVu Sans Mono", monospace; word-break: break-word; }
+  .arr .u { color: #f28b82; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; }
+  th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f3f3; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: #188038; font-weight: 600; }
+  .warn { color: #b3261e; font-size: 13px; }
+  details summary { cursor: pointer; color: #1a73e8; }
+</style>
+</head>
+<body>
+  <h1>Лабораторна робота №4</h1>
+  <p class="sub">Розробка бібліотек у JavaScript — бібліотека сортування SortLib<br>
+  Виконала: Шпак А. І., група ІСТ-31</p>
+  <p class="hint">Бібліотека <code>sortlib.js</code> містить 5 методів: <code>SortLib.bubbleSort</code>, <code>selectionSort</code>, <code>insertionSort</code>, <code>shellSort</code>, <code>quickSort</code>.
+  Виклик: <code>SortLib.quickSort(масив, true)</code> — за зростанням, <code>false</code> — за спаданням. Детальний вивід — у консолі (F12 → Console).</p>
+
+  <h2>1.2.3 Нерозріджений масив (100 цілих чисел)</h2>
+  <div class="arr" id="arr-dense"></div>
+  <table id="t-dense"><tr><th>Метод</th><th>Напрямок</th><th>Порівнянь</th><th>Обмінів / переміщень</th><th>Результат</th></tr></table>
+
+  <h2>1.2.4 Розріджений масив (120 позицій)</h2>
+  <div class="arr" id="arr-sparse"></div>
+  <table id="t-sparse"><tr><th>Метод</th><th>Напрямок</th><th>Порівнянь</th><th>Обмінів / переміщень</th><th>Результат</th></tr></table>
+
+  <script src="sortlib.js"></script>
+  <script>
+    // Вивід результатів бібліотеки на сторінку
+    (function () {
+      var target = "t-dense";
+      function fmt(a) {
+        var s = [];
+        for (var i = 0; i < a.length; i++) {
+          s.push(!(i in a) ? '<span class="u">empty</span>' : a[i] === undefined ? '<span class="u">undefined</span>' : a[i]);
+        }
+        return "[" + s.join(", ") + "]";
+      }
+      window.LabPage = {
+        showArray: function (id, a) { document.getElementById("arr-" + id).innerHTML = fmt(a); }
+      };
+      SortLib.onReport = function (info) {
+        if (info.holes + info.undef > 0) target = "t-sparse";
+        var sorted = true;
+        for (var i = 1; i < info.numbers; i++) {
+          var x = info.result[i - 1], y = info.result[i];
+          if (info.direction === "за зростанням" ? x > y : x < y) sorted = false;
+        }
+        var row = document.createElement("tr");
+        row.innerHTML = "<td>" + info.method + "</td><td>" + info.direction + "</td><td class='n'>" + info.comparisons +
+          "</td><td class='n'>" + info.swaps + "</td><td>" + (sorted ? "<span class='ok'>✓ відсортовано</span>" : "помилка") +
+          (info.holes + info.undef > 0 ? "<div class='warn'>порожніх позицій: " + info.holes + ", undefined: " + info.undef +
+          " — перенесено в кінець</div>" : "") +
+          "<details><summary>масив</summary><div class='arr'>" + fmt(info.result) + "</div></details></td>";
+        document.getElementById(target).appendChild(row);
+      };
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
